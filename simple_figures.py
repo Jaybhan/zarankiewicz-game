@@ -3,13 +3,13 @@
     python simple_analysis.py strategies     (first: writes the tables these figures read)
     python simple_figures.py
 
-Writes seven figures to results/simple/figures/ and the numbers behind figure 4
+Writes eight figures to results/simple/figures/ and the numbers behind figure 4
 to results/simple/time_to_optimum.csv.
 """
 import numpy as np
 import pandas as pd
 
-from simple_analysis import (OPTIMUM, OUT, STRATEGIES, expected_steps_to_optimum, load_decisions, run_ratings,
+from simple_analysis import (OPTIMUM, OUT, STRATEGIES, expected_steps_to_optimum, load_decisions, rounds_table, run_ratings,
                              run_stopping, simulate)
 from zgame.plots import AQUA, BLUE, GREY, INK, INK2, MUTED, ORANGE, _round_bars, plt, save
 
@@ -411,6 +411,55 @@ def figure_fun(ratings):
 
 
 # ---------------------------------------------------------------------------
+# 8 and 9. The full spread of answers behind figures 5 and 6
+# ---------------------------------------------------------------------------
+TIME_CHOICES = [10, 30, 60, 120, 300, 600, 1200, 1800, 2400, 3600]  # the ten answers offered, in seconds
+TIME_LABELS = ["10 s", "30 s", "1 min", "2 min", "5 min", "10 min", "20 min", "30 min", "40 min", "1 h"]
+
+
+def paired_counts(ax, before, after, values, labels, title, legend="upper right"):
+    """Two bars per possible answer: how many people gave it before playing (grey) and after (blue)."""
+    x = np.arange(len(values))
+    for answers, shift, colour, label in [(before, -0.2, GREY, "before playing"), (after, 0.2, BLUE, "after playing")]:
+        counts = [int((answers == v).sum()) for v in values]
+        ax.bar(x + shift, counts, width=0.38, color=colour, label=f"{label} ({int(answers.notna().sum())} answers)")
+        for xi, c in zip(x, counts):
+            if c:
+                ax.text(xi + shift, c + 0.6, str(c), ha="center", va="bottom", fontsize=8.5, color=INK2)
+    ax.set_xticks(x, labels)
+    ax.set_yticks([])
+    ax.set_ylim(0, ax.get_ylim()[1] * 1.12)
+    bare(ax, keep=("bottom",))
+    ax.legend(loc=legend, fontsize=9, handlelength=1.1, handleheight=0.9, borderaxespad=0.0)
+    ax.set_title(title, loc="left")
+
+
+def figure_distributions(rounds):
+    """How many people gave each answer, before and after playing: expected time (top) and fun (bottom)."""
+    fig = plt.figure(figsize=(12.6, 7.9))
+    questions = [
+        ("expected_s", TIME_CHOICES, TIME_LABELS, "expected time to a perfect score", "upper right", 4.55),
+        ("fun", [1, 2, 3, 4, 5, 6, 7], ["1\nnot fun\nat all", "2", "3", "4", "5", "6", "7\nvery\nfun"],
+         "how fun is this grid?", "upper left", 0.95),
+    ]
+    for column, values, labels, question, legend, bottom in questions:
+        for i, board in enumerate(["5x5", "6x6"]):
+            r = rounds[rounds["board"] == board]
+            ax = place(fig, 0.35 + i * 6.15, bottom, 5.75, 2.0)
+            paired_counts(ax, r[f"{column}_before"], r[f"{column}_after"], values, labels,
+                          f"{board.replace('x', ' × ')} board: {question}", legend=legend)
+            both = r.dropna(subset=[f"{column}_before", f"{column}_after"])
+            change = both[f"{column}_after"] - both[f"{column}_before"]
+            ax.set_title(ax.get_title(loc="left"), loc="left", pad=22)
+            ax.text(0, 1.035, f"After playing: {int((change < 0).sum())} people lowered their answer, "
+                    f"{int((change == 0).sum())} kept it, {int((change > 0).sum())} raised it",
+                    transform=ax.transAxes, ha="left", va="bottom", fontsize=9.5, color=INK2)
+    path = finish(fig, "8_distributions", "Expected time and fun: every answer, before and after playing",
+                  "How many people chose each answer. Top: expected time. Bottom: fun rating")
+    return save(fig, path)
+
+
+# ---------------------------------------------------------------------------
 # 7. Every person's probabilities, one bar per person
 # ---------------------------------------------------------------------------
 def figure_mix(everything):
@@ -455,5 +504,6 @@ if __name__ == "__main__":
     run_ratings()  # writes the ratings table that figures 5 and 6 read
     ratings = pd.read_csv(OUT / "ratings.csv", index_col="board")
     for path in [figure_strategies(winners), figure_confidence(winners), figure_stopping(blocks),
-                 figure_time_to_optimum(everything, winners, blocks), figure_difficulty(ratings), figure_fun(ratings), figure_mix(everything)]:
+                 figure_time_to_optimum(everything, winners, blocks), figure_difficulty(ratings), figure_fun(ratings), figure_mix(everything),
+                 figure_distributions(rounds_table())]:
         print("wrote", path)
