@@ -1,0 +1,6 @@
+situation,among,pct_of_done_presses,pct_of_all_moments,done_presses,moments
+best_possible_score,all moments,48.47715736040609,5.628066277885773,191,1216
+no_safe_square_left,moments below the best possible score,65.02463054187191,16.032368808239333,132,3269
+score_at_least_90pct,moments below the best possible score,65.02463054187191,22.30014713094654,132,4547
+no_improvement_in_10_clicks,moments below the best possible score,56.15763546798029,47.37616478666013,114,9660
+no_higher_score_within_3,moments below the best possible score,2.955665024630542,0.588523786169691,6,120

@@ -1,0 +1,4 @@
+board,rounds,median_seconds_played,median_seconds_played_if_reached_best,pct_reached_best,median_expected_s_before,median_expected_s_after,lowered_estimate,kept_estimate,raised_estimate,mean_fun_before,mean_fun_after,mean_fun_after_if_reached_best,mean_fun_after_if_not
+4x4,137,41.97,51.444,66.42335766423358,,,,,,,,,
+5x5,133,53.053,52.3885,51.127819548872175,300.0,300.0,66.0,44.0,21.0,4.203007518796992,4.519083969465649,4.529411764705882,4.507936507936508
+6x6,129,74.482,134.552,24.8062015503876,300.0,600.0,27.0,60.0,40.0,3.9147286821705425,4.031496062992126,4.3125,3.9368421052631577

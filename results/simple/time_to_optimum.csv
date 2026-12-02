@@ -1,0 +1,19 @@
+strategy,people,board,weights,games,clicks_per_game,games_reached_best,expected_clicks_to_best,average_best_score,best_possible
+linear+near,79,4x4,ones=+1.037 viol=-0.571 h_dist=-0.969,200,300,200,35.17,13.0,13
+linear+near,79,5x5,ones=+1.037 viol=-0.571 h_dist=-0.969,200,300,177,170.5536723163842,19.875,20
+linear+near,79,6x6,ones=+1.037 viol=-0.571 h_dist=-0.969,200,300,118,370.3898305084746,25.58,26
+balance+near,21,4x4,ones=+1.117 viol=-0.525 imbal=-0.876 h_dist=-0.882,200,300,200,23.02,13.0,13
+balance+near,21,5x5,ones=+1.117 viol=-0.525 imbal=-0.876 h_dist=-0.882,200,300,200,60.6,20.0,20
+balance+near,21,6x6,ones=+1.117 viol=-0.525 imbal=-0.876 h_dist=-0.882,200,300,184,155.1304347826087,25.92,26
+threat+near,13,4x4,ones=+1.057 viol=-0.028 near=-0.032 h_dist=-0.966,200,300,196,88.36734693877551,12.98,13
+threat+near,13,5x5,ones=+1.057 viol=-0.028 near=-0.032 h_dist=-0.966,200,300,24,2353.9166666666665,17.935,20
+threat+near,13,6x6,ones=+1.057 viol=-0.028 near=-0.032 h_dist=-0.966,200,300,8,7430.75,23.43,26
+count+near,12,4x4,ones=+0.782 h_dist=-0.906,200,300,198,63.81818181818182,12.99,13
+count+near,12,5x5,ones=+0.782 h_dist=-0.906,200,300,11,5263.272727272727,16.91,20
+count+near,12,6x6,ones=+0.782 h_dist=-0.906,200,300,0,inf,19.5,26
+rules+near,3,4x4,score=+0.029 h_dist=-0.934,200,300,46,1163.1304347826087,12.115,13
+rules+near,3,5x5,score=+0.029 h_dist=-0.934,200,300,3,19902.0,16.835,20
+rules+near,3,6x6,score=+0.029 h_dist=-0.934,200,300,0,inf,21.955,26
+look3+near,3,4x4,look3=+0.989 h_dist=-0.839,200,300,199,74.68844221105527,12.995,13
+look3+near,3,5x5,look3=+0.989 h_dist=-0.839,200,300,148,257.5810810810811,19.735,20
+look3+near,3,6x6,look3=+0.989 h_dist=-0.839,200,300,82,604.7560975609756,25.4,26

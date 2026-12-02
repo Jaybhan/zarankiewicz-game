@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+# participant data never goes in the repository
+data/raw/
+data/raw_archive/
+data/early/
+data/local_test/
+results/real*/
+results/early/
+results/simple/all_strategies.csv
+results/simple/most_likely_strategy.csv
+results/dummy_run/
